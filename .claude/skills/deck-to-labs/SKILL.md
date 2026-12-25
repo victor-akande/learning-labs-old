@@ -41,7 +41,15 @@ Run these side by side where you can, and fix every failure:
 Then look at the screenshots, including part-way through each animation and at the extremes. The tests cannot see a wrong diagram. Ask of each picture: would a subject teacher object? Check apparatus is set up properly, colours match their names, labels do not overlap, and nothing sits outside its frame.
 
 ## 5. Publish
-Commit, push to `main`, and wait until `gh api repos/{owner}/{repo}/pages/builds/latest` reports `built` for your commit. If the site can be reached, run `node tests/browser.mjs --base <site address>` against it. Do not say a lab is live until one of these confirms it.
+Commit without any attribution, and push to `main`. GitHub then runs a job named "pages build and deployment". Wait for it to finish for your commit:
+
+```
+gh api "repos/{owner}/{repo}/actions/runs?head_sha=$(git rev-parse HEAD)" --jq '.workflow_runs[] | [.name, .status, .conclusion] | @tsv'
+```
+
+No run at all means Pages is off or the repository is private. Only the teacher can change those, under Settings. Cloud sessions cannot read the Pages settings themselves.
+
+If the site can be reached, run `node tests/browser.mjs --base <site address>` against it. Do not say a lab is live until the job has succeeded or this test has passed.
 
 ## 6. Report
 Give the teacher, in this order:
